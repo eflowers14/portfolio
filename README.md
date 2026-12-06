@@ -313,4 +313,52 @@ falta reiniciar nada.
 
 ---
 
+## Distinctiveness and Complexity
+
+This project is a content management system for a professional software
+portfolio, not only a static showcase page. The Django backend owns the
+content domain and exposes a JSON API consumed by a React frontend. Projects
+can be created in draft state, published through the administration panel,
+organized into categories, marked as featured, assigned stable slugs and
+ordered explicitly. The public API excludes draft content, so publication and
+visibility are managed as real CMS behavior instead of as hard-coded frontend
+content. The Django Admin provides search, filters, status controls, category
+management and direct editing of the portfolio data.
+
+The implementation is deliberately more complex than the course's social,
+commerce and auction-style applications. It combines Django data modeling,
+database migrations, a REST-style JSON endpoint, image handling, CORS,
+server-side-rendered build output, client-side React state and a deployment
+architecture in which Vercel and Render run separately. The frontend adds
+search and category filtering for published projects. It can therefore remain
+simple enough to administer while offering several independent content
+workflows: profile and skills management, project publication, media
+association and social-link maintenance.
+
+The main backend files are `manage.py`, `portfolio/settings.py`,
+`portfolio/urls.py`, `core/models.py`, `core/views.py`, `core/admin.py` and
+`core/management/commands/seed.py`. Models cover profiles, skills, project
+categories, projects and social links. The migration in `core/migrations/`
+adds CMS publication fields to projects. The frontend files in
+`frontend/src/` contain the React application, API validation, components,
+styles and prerendering support. `frontend/scripts/prerender.js` generates
+server-visible HTML from the Django API, while `frontend/vite.config.js`
+configures the local proxy and production build.
+
+To run locally on Windows, create and activate a virtual environment, install
+`requirements.txt`, run Django migrations and seed the sample content. In one
+terminal execute `python manage.py migrate`, `python manage.py seed` and
+`python manage.py runserver`. In a second terminal enter `frontend`, run
+`npm install` and `npm run dev`, then open `http://localhost:5173`. The API
+is available at `http://localhost:8000/api/` and the CMS is available at
+`http://localhost:8000/admin/`. Create an administrator with
+`python manage.py createsuperuser`.
+
+Additional information: the project is mobile-responsive, supports both local
+development and separate frontend/backend production deployments, validates
+the API response before rendering, and serves project media explicitly. On
+Render, the startup script applies migrations and seeds published demo
+content. Persistent production CMS changes require replacing ephemeral SQLite
+storage with PostgreSQL.
+
 ¡Disfruta construyendo y personalizando tu portfolio! 🚀

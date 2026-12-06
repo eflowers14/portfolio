@@ -11,7 +11,9 @@ from pathlib import Path
 from django.conf import settings
 from django.core.management.base import BaseCommand
 
-from core.models import Profile, Skill, Project, SocialLink
+from django.utils import timezone
+
+from core.models import Profile, Skill, Project, ProjectCategory, SocialLink
 
 # ------------------------------------------------------------
 # CONTENIDO
@@ -55,6 +57,8 @@ PROJECT_IMAGES = {
 PROJECTS_DATA = [
     {
         "title": "Comida Clara",
+        "category": "Aplicaciones web",
+        "featured": True,
         "description": (
             "Web que permite indicar los ingredientes que tienes en casa y te da "
             "una lista de los platos posibles, ordenados por la menor cantidad "
@@ -67,6 +71,8 @@ PROJECTS_DATA = [
     },
     {
         "title": "Mayte Canvas",
+        "category": "Portfolios",
+        "featured": False,
         "description": (
             "Web collage de las pinturas hechas por mi tía. Fue mi primera web "
             "pagada, por eso le tengo cariño, además recibo dinero por cada "
@@ -79,6 +85,8 @@ PROJECTS_DATA = [
     },
     {
         "title": "Remesas Express",
+        "category": "Fintech",
+        "featured": True,
         "description": (
             "Web para mostrar los precios actuales de mis remesas. Los clientes "
             "entran directamente, ven cuánto dinero ganarían y las cuentas a "
@@ -117,6 +125,7 @@ class Command(BaseCommand):
         Profile.objects.all().delete()
         Skill.objects.all().delete()
         Project.objects.all().delete()
+        ProjectCategory.objects.all().delete()
         SocialLink.objects.all().delete()
 
         # 1) Perfil: get_or_create por email (clave única)
@@ -141,6 +150,9 @@ class Command(BaseCommand):
         # 3) Proyectos: update_or_create por 'title' para no duplicar.
         #    La imagen se enlaza desde media/projects/ (commiteada en el repo).
         for project_data in PROJECTS_DATA:
+            category, _ = ProjectCategory.objects.get_or_create(
+                name=project_data["category"]
+            )
             project, created = Project.objects.update_or_create(
                 title=project_data["title"],
                 defaults={
@@ -149,6 +161,10 @@ class Command(BaseCommand):
                     "url_github": project_data["url_github"],
                     "url_demo": project_data["url_demo"],
                     "order": project_data["order"],
+                    "category": category,
+                    "status": Project.Status.PUBLISHED,
+                    "featured": project_data["featured"],
+                    "published_at": timezone.now(),
                 },
             )
 

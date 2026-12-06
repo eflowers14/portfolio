@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.text import slugify
 
 # ============================================================
 # Modelos de la base de datos
@@ -52,14 +53,52 @@ class Skill(models.Model):
         verbose_name_plural = "Habilidades"
 
 
+class ProjectCategory(models.Model):
+    name = models.CharField(max_length=100, unique=True, verbose_name="Nombre")
+    slug = models.SlugField(max_length=120, unique=True, blank=True)
+
+    class Meta:
+        verbose_name = "Categoría de proyecto"
+        verbose_name_plural = "Categorías de proyectos"
+        ordering = ["name"]
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
+
+
 class Project(models.Model):
     """
     Proyecto del portfolio: título, descripción, tecnologías,
     enlaces a GitHub/demo, imagen y un orden de aparición.
     """
+    class Status(models.TextChoices):
+        DRAFT = "draft", "Borrador"
+        PUBLISHED = "published", "Publicado"
 
     title = models.CharField(max_length=100, verbose_name="Título")
+    slug = models.SlugField(max_length=120, unique=True, blank=True)
     description = models.TextField(verbose_name="Descripción")
+    category = models.ForeignKey(
+        ProjectCategory,
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        related_name="projects",
+        verbose_name="Categoría",
+    )
+    status = models.CharField(
+        max_length=10,
+        choices=Status.choices,
+        default=Status.DRAFT,
+        verbose_name="Estado",
+    )
+    featured = models.BooleanField(default=False, verbose_name="Destacado")
+    published_at = models.DateTimeField(blank=True, null=True, verbose_name="Fecha de publicación")
 
     # Los campos de abajo pueden estar vacíos (blank=True en el admin,
     # null=True en la base de datos) porque no todos los proyectos
@@ -93,6 +132,22 @@ class Project(models.Model):
 
     def __str__(self):
         return self.title
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base_slug = slugify(self.title)
+            slug = base_slug
+            suffix = 2
+            while Project.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug = f"{base_slug}-{suffix}"
+                suffix += 1
+            self.slug = slug
+
+        if self.status == self.Status.PUBLISHED and self.published_at is None:
+            from django.utils import timezone
+
+            self.published_at = timezone.now()
+        super().save(*args, **kwargs)
 
 
 class SocialLink(models.Model):
