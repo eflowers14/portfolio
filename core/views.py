@@ -61,12 +61,15 @@ def portfolio_api(request):
 
     # --- Proyectos (ordenados por el campo 'order') ---
     projects = []
-    for project in Project.objects.all():
+    for project in Project.objects.filter(status=Project.Status.PUBLISHED).select_related("category"):
         projects.append(
             {
                 "id": project.id,
                 "title": project.title,
+                "slug": project.slug,
                 "description": project.description,
+                "category": project.category.name if project.category else None,
+                "featured": project.featured,
                 # 'technologies' es un texto "a, b, c"; lo partimos en lista.
                 "technologies": [
                     tech.strip()

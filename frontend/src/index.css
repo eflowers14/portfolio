@@ -407,6 +407,58 @@ button {
   gap: 32px;
 }
 
+.project-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.project-search {
+  display: grid;
+  gap: 8px;
+  color: var(--silver);
+  font-size: 0.85rem;
+  min-width: min(320px, 100%);
+}
+
+.project-search input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--white);
+  padding: 11px 14px;
+  outline: none;
+}
+
+.project-search input:focus {
+  border-color: var(--blue-bright);
+}
+
+.project-filters {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-filter {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--silver);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.project-filter--active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+}
+
 .project-card {
   display: flex;
   flex-direction: column;
@@ -604,8 +656,6 @@ button {
   .nav-links {
     position: fixed;
     top: 68px;
-    left: 0;
-    right: 0;
     flex-direction: column;
     padding: 12px 24px 20px;
     gap: 2px;
@@ -633,7 +683,16 @@ button {
   }
 
   .section {
-    padding: 72px 0;
+    padding: 72px 10px;
+  }
+
+  .project-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .project-filters {
+    justify-content: flex-start;
   }
 }
 

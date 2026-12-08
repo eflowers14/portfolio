@@ -38,6 +38,7 @@ export function validatePortfolioData(data) {
       (project) =>
         (typeof project?.id === 'number' || isNonEmptyString(project?.id)) &&
         isNonEmptyString(project.title) &&
+        isNonEmptyString(project.slug) &&
         typeof project.description === 'string' &&
         Array.isArray(project.technologies) &&
         project.technologies.every(isNonEmptyString) &&

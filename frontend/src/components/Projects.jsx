@@ -1,16 +1,61 @@
 // Projects.jsx: sección "Proyectos".
 // Muestra tarjetas con la imagen, descripción, tecnologías y enlaces.
+import { useMemo, useState } from 'react'
 import Icon from './icons.jsx'
 
 export default function Projects({ projects }) {
+  const categories = useMemo(
+    () => ['Todos', ...new Set(projects.map((project) => project.category).filter(Boolean))],
+    [projects],
+  )
+  const [activeCategory, setActiveCategory] = useState('Todos')
+  const [query, setQuery] = useState('')
+
+  const visibleProjects = projects.filter((project) => {
+    const matchesCategory =
+      activeCategory === 'Todos' || project.category === activeCategory
+    const searchable = [
+      project.title,
+      project.description,
+      project.category,
+      ...project.technologies,
+    ].join(' ').toLowerCase()
+    return matchesCategory && searchable.includes(query.trim().toLowerCase())
+  })
+
   return (
     <section id="proyectos" className="section section--dark">
       <div className="container">
         <p className="section-eyebrow">Proyectos</p>
         <h2 className="section-title">Mi trabajo</h2>
 
+        <div className="project-controls" aria-label="Filtros de proyectos">
+          <label className="project-search">
+            <span>Buscar</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Nombre, tecnología o categoría"
+            />
+          </label>
+          <div className="project-filters">
+            {categories.map((category) => (
+              <button
+                type="button"
+                key={category}
+                className={`project-filter ${activeCategory === category ? 'project-filter--active' : ''}`}
+                onClick={() => setActiveCategory(category)}
+                aria-pressed={activeCategory === category}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="projects-grid">
-          {projects.map((project) => (
+          {visibleProjects.map((project) => (
             <article key={project.id} className="project-card">
               {/* Imagen del proyecto (si existe) */}
               {project.image ? (

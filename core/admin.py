@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Profile, Skill, Project, SocialLink
+from .models import Profile, Skill, Project, ProjectCategory, SocialLink
 
 # ============================================================
 # Panel de administración de Django
@@ -27,10 +27,31 @@ class SkillAdmin(admin.ModelAdmin):
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ("title", "order", "url_demo")
-    # Habilita la reordenación arrastrando en la lista
-    list_editable = ("order",)
+    list_display = ("title", "category", "status", "featured", "order", "url_demo")
+    list_filter = ("status", "featured", "category")
+    search_fields = ("title", "description", "technologies")
+    prepopulated_fields = {"slug": ("title",)}
+    readonly_fields = ("published_at",)
+    fieldsets = (
+        ("Contenido", {
+            "fields": ("title", "slug", "description", "category", "image")
+        }),
+        ("Publicación", {
+            "fields": ("status", "featured", "published_at", "order")
+        }),
+        ("Enlaces y tecnologías", {
+            "fields": ("technologies", "url_github", "url_demo")
+        }),
+    )
+    list_editable = ("status", "featured", "order")
     ordering = ("order",)
+
+
+@admin.register(ProjectCategory)
+class ProjectCategoryAdmin(admin.ModelAdmin):
+    list_display = ("name", "slug")
+    prepopulated_fields = {"slug": ("name",)}
+    # Habilita la reordenación arrastrando en la lista
 
 
 @admin.register(SocialLink)
