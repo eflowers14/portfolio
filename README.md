@@ -176,7 +176,7 @@ una imagen, reemplaza el archivo en `media/projects/` y haz commit.
 ## Despliegue en producción (Vercel + Render)
 
 El sitio se despliega en **dos servicios separados** (la rama desplegada es
-`elitebook`):
+`master`):
 
 | Servicio | Qué corre                      | URL                                   |
 | -------- | ------------------------------ | ------------------------------------- |

@@ -31,12 +31,11 @@ export default function Projects({ projects }) {
 
         <div className="project-controls" aria-label="Filtros de proyectos">
           <label className="project-search">
-            <span>Buscar</span>
             <input
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Nombre, tecnología o categoría"
+              placeholder="Nombre, Tecnología o Categoría"
             />
           </label>
           <div className="project-filters">
