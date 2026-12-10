@@ -44,7 +44,6 @@
 
 html {
   scroll-behavior: smooth;      /* desplazamiento suave entre secciones */
-  scroll-padding-top: var(--nav-height); /* para no tapar el título con la navbar */
 }
 
 body {
