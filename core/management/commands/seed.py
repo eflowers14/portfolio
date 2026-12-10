@@ -71,7 +71,7 @@ PROJECTS_DATA = [
     },
     {
         "title": "Mayte Canvas",
-        "category": "Portfolios",
+        "category": "Aplicaciones Web",
         "featured": False,
         "description": (
             "Web collage de las pinturas hechas por mi tía. Fue mi primera web "
