@@ -1,8 +1,8 @@
 # Portfolio Personal — Enrique Alejandro Flores Marín
 
 Portfolio de una sola página hecho con **Django** (backend + API JSON) y
-**React + Vite** (frontend). En español, con diseño blanco/negro y acentos
-plateados y azules.
+**React + Vite** (frontend). En español, con diseño oscuro editorial, tarjetas
+de proyectos y una paleta de acentos violetas.
 
 ---
 
@@ -222,10 +222,11 @@ registros duplicados (usa `update_or_create`).
 
 ### Las imágenes de los proyectos
 
-Las imágenes viven en `media/projects/` y están **commiteadas en el repo**
-(no se ignoran), para que existan también en Render (cuyo disco es
-efímero). El seed solo enlaza la ruta en la base de datos. Para cambiar
-una imagen, reemplaza el archivo en `media/projects/` y haz commit.
+Las imágenes originales viven en `media/projects/` y están **commiteadas en el
+repo** (no se ignoran), para que existan también en Render (cuyo disco es
+efímero). Las capturas PNG conservan compatibilidad y las versiones WebP
+optimizadas se sirven en navegadores compatibles. Si reemplazas una imagen,
+actualiza también su WebP correspondiente y haz commit.
 
 ---
 
@@ -282,9 +283,9 @@ restringir más los orígenes.
 
 ### Las fotos y la base de datos
 
-- Las **fotos** de los proyectos están **commiteadas en `media/projects/`**,
-  así que existen también en Render (cuyo disco es efímero). Para cambiar
-  una, reemplaza el archivo y haz commit.
+- Las **fotos** de los proyectos y sus WebP optimizados están **commiteadas en
+  `media/projects/`**, así que existen también en Render (cuyo disco es
+  efímero). Para cambiar una, actualiza el original y su WebP correspondiente.
 - La **base de datos es SQLite y efímera**: en cada boot, `render_start.sh`
   ejecuta `migrate` + `seed`, que **borra y recrea todo el contenido**. Por
   eso los cambios que hagas desde el **admin se pierden al reiniciar** el
@@ -361,7 +362,7 @@ falta reiniciar nada.
 - **La página sale en blanco** → prueba `npm run dev` en la carpeta
   `frontend` y asegúrate de que Vite dice "ready in".
 - **Las imágenes no aparecen en Render** → comprueba que el commit incluye
-  `media/projects/*.png` y que hiciste redeploy. Si `/media/...` da 404 con
+  `media/projects/*.png` y `media/projects/*.webp` y que hiciste redeploy. Si `/media/...` da 404 con
   `DEBUG=False`, verifica que `portfolio/urls.py` sirve media con
   `django.views.static.serve` (el `static()` normal no sirve sin DEBUG).
 - **El admin en español sale raro** → normal, es la traducción automática
