@@ -19,7 +19,14 @@ export default function Navbar() {
       <nav className="nav-container">
         {/* Logo / marca: lleva al inicio */}
         <a href="#inicio" className="nav-logo" onClick={() => setOpen(false)}>
-          <img className="nav-logo-badge" src="profileHide.jpg"></img>
+          <img
+            className="nav-logo-badge"
+            src={`${import.meta.env.BASE_URL}profileHide.webp`}
+            alt=""
+            width="128"
+            height="128"
+            decoding="async"
+          />
           <span className="nav-logo-text">Enrique Flores</span>
         </a>
 
@@ -37,7 +44,7 @@ export default function Navbar() {
         {/* Botón hamburguesa (solo visible en móvil) */}
         <button
           className="nav-toggle"
-          aria-label="Abrir menú"
+          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >

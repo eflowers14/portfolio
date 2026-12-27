@@ -3,6 +3,13 @@
 import { useMemo, useState } from 'react'
 import Icon from './icons.jsx'
 
+function getOptimizedImageUrl(imageUrl) {
+  if (!imageUrl.includes('/media/projects/') || !/\.png(?:\?.*)?$/i.test(imageUrl)) {
+    return null
+  }
+  return imageUrl.replace(/\.png(?=\?|$)/i, '.webp')
+}
+
 export default function Projects({ projects }) {
   const categories = useMemo(
     () => ['Todos', ...new Set(projects.map((project) => project.category).filter(Boolean))],
@@ -33,6 +40,7 @@ export default function Projects({ projects }) {
           <label className="project-search">
             <input
               type="search"
+              aria-label="Buscar proyectos"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Nombre, Tecnología o Categoría"
@@ -54,63 +62,72 @@ export default function Projects({ projects }) {
         </div>
 
         <div className="projects-grid">
-          {visibleProjects.map((project) => (
-            <article key={project.id} className="project-card">
-              {/* Imagen del proyecto (si existe) */}
-              {project.image ? (
-                <div className="project-image-wrap">
-                  <img
-                    src={project.image}
-                    alt={`Captura de ${project.title}`}
-                    className="project-image"
-                    loading="lazy"
-                  />
-                </div>
-              ) : (
-                <div className="project-image-placeholder">Sin imagen</div>
-              )}
+          {visibleProjects.map((project) => {
+            const optimizedImageUrl = project.image
+              ? getOptimizedImageUrl(project.image)
+              : null
 
-              <div className="project-body">
-                <h3 className="project-title">{project.title}</h3>
-                <p className="project-description">{project.description}</p>
+            return (
+              <article key={project.id} className="project-card">
+                {project.image ? (
+                  <div className="project-image-wrap">
+                    <picture className="project-image-picture">
+                      {optimizedImageUrl && (
+                        <source srcSet={optimizedImageUrl} type="image/webp" />
+                      )}
+                      <img
+                        src={project.image}
+                        alt={`Captura de ${project.title}`}
+                        className="project-image"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                  </div>
+                ) : (
+                  <div className="project-image-placeholder">Sin imagen</div>
+                )}
 
-                {/* Tecnologías como etiquetas */}
-                <div className="project-tech">
-                  {project.technologies.map((tech) => (
-                    <span key={tech} className="tech-tag">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                <div className="project-body">
+                  <h3 className="project-title">{project.title}</h3>
+                  <p className="project-description">{project.description}</p>
 
-                {/* Enlaces a GitHub y demo */}
-                <div className="project-links">
-                  {project.url_github && (
-                    <a
-                      href={project.url_github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn btn--small btn--dark"
-                    >
-                      <Icon name="github" />
-                      Código
-                    </a>
-                  )}
-                  {project.url_demo && (
-                    <a
-                      href={project.url_demo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn btn--small btn--primary"
-                    >
-                      <Icon name="external" />
-                      Demo
-                    </a>
-                  )}
+                  <div className="project-tech">
+                    {project.technologies.map((tech) => (
+                      <span key={tech} className="tech-tag">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="project-links">
+                    {project.url_github && (
+                      <a
+                        href={project.url_github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn btn--small btn--dark"
+                      >
+                        <Icon name="github" />
+                        Código
+                      </a>
+                    )}
+                    {project.url_demo && (
+                      <a
+                        href={project.url_demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn btn--small btn--primary"
+                      >
+                        <Icon name="external" />
+                        Demo
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>
