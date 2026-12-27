@@ -5,7 +5,6 @@ import { useState } from 'react'
 // Lista de secciones. 'href' es el ancla (#id) de cada sección.
 const links = [
   { label: 'Inicio', href: '#inicio' },
-  { label: 'Sobre mí', href: '#sobre-mi' },
   { label: 'Proyectos', href: '#proyectos' },
   { label: 'Contacto', href: '#contacto' },
 ]
