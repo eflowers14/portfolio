@@ -51,6 +51,7 @@ PROJECT_IMAGES = {
     "Comida Clara": "projects/comida-clara.png",
     "Mayte Canvas": "projects/mayte-canvas.png",
     "Remesas Express": "projects/remesas-express.png",
+    "Cirugía Segura": "projects/cirugia-segura.webp",
 }
 
 # order -> menor número, aparece primero
@@ -71,7 +72,7 @@ PROJECTS_DATA = [
     },
     {
         "title": "Mayte Canvas",
-        "category": "Aplicaciones Web",
+        "category": "Aplicaciones web",
         "featured": False,
         "description": (
             "Web collage de las pinturas hechas por mi tía. Fue mi primera web "
@@ -96,6 +97,20 @@ PROJECTS_DATA = [
         "url_github": "https://github.com/eflowers14/remesas-express",
         "url_demo": "https://remesasexpress.vercel.app/",
         "order": 3,
+    },
+    {
+        "title": "Cirugía Segura",
+        "category": "Aplicaciones web",
+        "featured": True,
+        "description": (
+            "Sitio informativo y catálogo de procedimientos quirúrgicos para "
+            "ayudar a pacientes a conocer sus opciones y preparar consultas "
+            "con su equipo de salud."
+        ),
+        "technologies": "Next.js, React, TypeScript, Tailwind CSS, Supabase",
+        "url_github": "https://github.com/eflowers14/cirugia-segura",
+        "url_demo": "https://cirugia-segura-flores.vercel.app/",
+        "order": 4,
     },
 ]
 

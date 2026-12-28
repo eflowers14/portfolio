@@ -124,7 +124,7 @@ input:focus-visible {
 .nav-links a {
   display: block;
   padding: 9px 12px;
-  border-radius: 999px;
+  border-radius: 10px;
   color: var(--muted);
   font-size: 0.82rem;
   transition: color 180ms ease, background 180ms ease;
@@ -247,7 +247,7 @@ input:focus-visible {
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 17px;
+  border-radius: 10px;
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 55%),
     var(--panel);
@@ -327,7 +327,7 @@ input:focus-visible {
   bottom: 1px;
   padding: 5px 8px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 8px;
   background: #1b1b1e;
   color: var(--accent);
   font-size: 0.54rem;
@@ -465,7 +465,7 @@ input:focus-visible {
 .skill-tag {
   display: inline-flex;
   padding: 4px 9px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: rgba(255, 255, 255, 0.035);
   color: #d3cec7;
   font-size: 0.71rem;
@@ -537,7 +537,7 @@ input:focus-visible {
 .project-filter {
   padding: 7px 10px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   background: transparent;
   color: var(--muted);
   font-size: 0.75rem;
@@ -552,7 +552,7 @@ input:focus-visible {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
   gap: 13px;
 }
 
@@ -634,7 +634,7 @@ input:focus-visible {
 
 .tech-tag {
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: rgba(195, 166, 255, 0.08);
   color: #c7b5ee;
   font-family: var(--font-mono);
@@ -654,7 +654,7 @@ input:focus-visible {
   gap: 8px;
   padding: 9px 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 10px;
   font-size: 0.78rem;
   font-weight: 600;
   transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
@@ -723,14 +723,15 @@ input:focus-visible {
   gap: 8px;
   padding: 9px 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.04);
   color: #d2cdc6;
-  transition: border-color 180ms ease, background 180ms ease;
+  transition: border-color 180ms ease, background 180ms ease, border-radius 180ms ease;
 }
 
 .social-link:hover {
   background: rgba(195, 166, 255, 0.08);
+  border-radius: 7px;
 }
 
 .social-link svg {
@@ -875,6 +876,23 @@ input:focus-visible {
   width: 240px;
   height: 34px;
   margin: 12px 0 25px;
+}
+
+.skeleton-project-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.skeleton-line--search {
+  width: min(280px, 30%);
+  height: 36px;
+}
+
+.skeleton-line--filters {
+  width: min(380px, 50%);
+  height: 36px;
 }
 
 .skeleton-project-card {
@@ -1149,6 +1167,15 @@ input:focus-visible {
 
   .project-search {
     min-width: 0;
+  }
+
+  .skeleton-project-controls {
+    flex-direction: column;
+  }
+
+  .skeleton-line--search,
+  .skeleton-line--filters {
+    width: 100%;
   }
 
   .project-filters {
