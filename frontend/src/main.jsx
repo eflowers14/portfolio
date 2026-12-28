@@ -9,6 +9,21 @@ import App from './App.jsx'
 const rootElement = document.getElementById('root')
 const dataElement = document.getElementById('__PORTFOLIO_DATA__')
 
+function removeInitialSkeleton() {
+  const skeleton = document.getElementById('initial-skeleton')
+  if (!skeleton) return
+
+  const startedAt = Number(
+    document.documentElement.dataset.initialLoadingStartedAt,
+  )
+  const elapsed = startedAt ? Date.now() - startedAt : 0
+  const minimumVisibleTime = 400
+
+  window.setTimeout(() => {
+    window.requestAnimationFrame(() => skeleton.remove())
+  }, Math.max(0, minimumVisibleTime - elapsed))
+}
+
 if (dataElement) {
   let payload
   try {
@@ -26,10 +41,12 @@ if (dataElement) {
       <App initialData={payload.data} year={payload.year} />
     </StrictMode>,
   )
+  removeInitialSkeleton()
 } else {
   createRoot(rootElement).render(
     <StrictMode>
       <App />
     </StrictMode>,
   )
+  removeInitialSkeleton()
 }

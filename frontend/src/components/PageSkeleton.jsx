@@ -40,6 +40,10 @@ export default function PageSkeleton() {
           <div className="container">
             <SkeletonLine className="skeleton-line--eyebrow" />
             <SkeletonLine className="skeleton-line--section-title" />
+            <div className="skeleton-project-controls">
+              <SkeletonLine className="skeleton-line--search" />
+              <SkeletonLine className="skeleton-line--filters" />
+            </div>
             <div className="projects-grid">
               <SkeletonCard className="skeleton-project-card" />
               <SkeletonCard className="skeleton-project-card" />
